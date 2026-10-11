@@ -735,6 +735,11 @@ public class PersoPlayer extends Perso {
 				countArrow--;
 			}
 			break;
+		case RELEASING_ENERGY:
+			if (attente == 0) {
+				mouvement = MouvementZildo.VIDE;
+			}
+			break;
 		case TOMBE:	// Character is falling
 			z+=vz; 
 			y+=vy;
@@ -850,6 +855,11 @@ public class PersoPlayer extends Perso {
 				break;
 			}
 			switch (mouvement) {
+			case RELEASING_ENERGY:
+				int addAngle = angle.isHorizontal() ? 1 : (angle == Angle.SUD?0:2);
+				setNSpr(PersoDescription.PRINCESS_BUNNY.nth(20 + addAngle));
+				setNBank(SpriteBank.BANK_PNJ4);
+				break;
 			case MORT:
 				int dyingSprite = PersoDescription.PRINCESS_BUNNY.nth(14);
 				setNSpr(dyingSprite);
@@ -1907,6 +1917,8 @@ public class PersoPlayer extends Perso {
 				// Throw a fireball
 				Point tilePos = new Point(x, y);
 				tilePos.add(angle.coords.multiply(8f));
+				mouvement = MouvementZildo.RELEASING_ENERGY;
+				attente = 8;
 				Element fireBall = EngineZildo.spriteManagement.createElement(ElementDescription.PROJ_LAVA, tilePos.x, tilePos.y , 0, null,  null, this);
 				CustomizableElementChained chain = new CustomizableElementChained(fireBall, 3, 3);
 				chain.askToDieInstantly();

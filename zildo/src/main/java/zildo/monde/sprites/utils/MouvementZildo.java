@@ -50,6 +50,7 @@ public enum MouvementZildo {
 	WAKEUP,
 	ATTACK_FORK,	// Player draw the fork
 	HOLD_FORK,	// Player is holding the fork
-	PUTAWAY_FORK;	// Player is putting his fork away
+	PUTAWAY_FORK,	// Player is putting his fork away
+	RELEASING_ENERGY;
 
 }

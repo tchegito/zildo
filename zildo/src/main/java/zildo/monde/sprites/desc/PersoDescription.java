@@ -81,7 +81,9 @@ public enum PersoDescription implements SpriteDescription {
 			317, 318, 319, 320, 
 			321, 322, 323, 324,
 			// Dying +44
-			391, 392, 393, 394, 395, 396
+			391, 392, 393, 394, 395, 396,
+			// Releasing energy
+			469, 470, 471
 			),
 	GARCON_BLEU(205, 206),
 	GARCON_JAUNE(207, 208),
@@ -141,11 +143,11 @@ public enum PersoDescription implements SpriteDescription {
 	BUTCHER(450, 449, 451, 452, 453, 454, 455),
 	
 	// Shift numbers once darkguy will have all its sprites
-	HOODED(/*Idle face*/ 469, 470, 471, 472, /*Walking*/ 473, 474, 475, 476,
-			/* Attacking */509, 510, 511, 512, 513, 514, 
-			/* Bouncing */ 491, 492, 493, 494, 495, 496, 497, 498),
-	POULPA(516, 517, 518, 519, 524, 525, 526, 527),
-	ICE_ELEMENTAL(520, 521, 522, 523),
+	HOODED(/*Idle face*/ 472, 473, 474, 475, /*Walking*/ 476, 477, 478, 479,
+			/* Attacking */512, 513, 514, 515, 516, 517, 
+			/* Bouncing */ 494, 495, 496, 497, 498, 499, 500, 501),
+	POULPA(519, 520, 521, 522, 527, 528, 529, 530),
+	ICE_ELEMENTAL(523, 524, 525, 526),
 	
 	// 22
 	ZILDO(ZildoDescription.DOWN_FIXED.ordinal());
@@ -183,8 +185,8 @@ public enum PersoDescription implements SpriteDescription {
 	 */
 	public int nth(int p_nth) {
 		int f = sprUsed.get(p_nth).intValue();
-		if (f > 463+2+3) {
-			f-= 464+2+3;
+		if (f > 463+2+3 + 3) {
+			f-= 464+2+3 + 3;
 		} else if (f > 367) {
 			f-=368;
 		} else if (f > 258) {
@@ -210,7 +212,7 @@ public enum PersoDescription implements SpriteDescription {
 			return SpriteBank.BANK_PNJ2;
 		} else if (s < 368) {
 			return SpriteBank.BANK_PNJ3;
-		} else if (s < 469) {
+		} else if (s < 469+3) {
 			return SpriteBank.BANK_PNJ4;
 		} else {
 			return SpriteBank.BANK_PNJ5;

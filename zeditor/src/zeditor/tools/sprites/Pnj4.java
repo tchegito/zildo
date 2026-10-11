@@ -83,10 +83,12 @@ public class Pnj4 extends SpriteBanque {
 			new Zone(69, 1, 20, 32), new Zone(93, 1, 20, 33), new Zone(114, 0, 20, 34), // Angle 2 reverse
 
 			new Zone(1, 38, 20, 32), new Zone(25, 38, 20, 32), new Zone(46, 37, 20, 33),	// angle 0
-			// Lighting his dynamite stick
+			// Lighting his dynamite stick (96)
 			new Zone(140, 1, 20, 32), new Zone(162, 1, 20, 32),
-			// Walking right
-			new Zone(1, 73, 13, 32), new Zone(23, 72, 16, 33), new Zone(44, 72, 13, 33)
+			// Walking right (98)
+			new Zone(1, 73, 13, 32), new Zone(23, 72, 16, 33), new Zone(44, 72, 13, 33),
+			// Spitting squirrel (101)
+			new Zone(66, 1, 8, 12), new Zone(63, 15, 13, 12), new Zone(66, 28, 9, 14)
 		};
 		
 		pkmChanges = Arrays.asList(new GraphChange[] { new GraphChange("turret", 0, 0),
@@ -98,6 +100,7 @@ public class Pnj4 extends SpriteBanque {
 				new GraphChange("thrower", 80, 0),
 				new GraphChange("butcher", 81, 0),
 				new GraphChange("thrower", 88, 0),
+				new GraphChange("squirrel", 101, 0)
 		});
 	}
 }
