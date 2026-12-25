@@ -196,9 +196,11 @@ public class ElementsPlus extends SpriteBanque {
 				new Zone(119, 108, 12, 11),
 				new Zone(131, 108, 12, 11),
 				new Zone(143, 108, 12, 11),
+				new Zone(32, 51, 16, 13), // Stone pedestal
 				//new Zone(34, 35, 17, 23), //new Zone(51, 35, 17, 23), new Zone(68, 35, 17, 23), 
 				//new Zone(85, 35, 17, 23),
-				new Zone(102, 35, 17, 23), new Zone(119, 35, 17, 23),
+				//new Zone(102, 35, 17, 23), 
+				new Zone(119, 35, 17, 23),
 				
 				// From here :Objets.png (123)
 				new Zone(32, 0, 15, 7),
@@ -392,7 +394,8 @@ public class ElementsPlus extends SpriteBanque {
 				new Zone(282, 108, 19, 12),	// Bunch of leaves on a fork
 				new Zone(0, 317, 8, 52),	// Big wooden bar
 				new Zone(286, 33, 32, 26),	// Nature platform
-				new Zone(306, 0, 5, 16)	// Rope
+				new Zone(306, 0, 5, 16),	// Rope
+
 				
 		};
 		
@@ -401,7 +404,8 @@ public class ElementsPlus extends SpriteBanque {
 				new GraphChange("interia7", 115, 0),
 				new GraphChange("elem2", 117, 0),
 				new GraphChange("elem", 118, 0),
-				new GraphChange("objets", 123, 0),
+				new GraphChange("palace1", 121, 0),
+				new GraphChange("objets", 122, 0),
 				new GraphChange("palace1", 135, 0),
 				new GraphChange("objets", 136, 0),
 				new GraphChange("elem", 156, 0),

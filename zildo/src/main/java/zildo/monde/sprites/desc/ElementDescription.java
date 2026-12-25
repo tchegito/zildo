@@ -64,7 +64,7 @@ public enum ElementDescription implements SpriteDescription {
 	FLUT, SWORD,
 
 	// 115
-	STONEWALL1, STONEWALL2, DYNAMITE2, FIRE_SPIRIT1, FIRE_SPIRIT2, FIRE_SPIRIT3, QUAD5, QUAD6,
+	STONEWALL1, STONEWALL2, DYNAMITE2, FIRE_SPIRIT1, FIRE_SPIRIT2, FIRE_SPIRIT3, STONE_PEDESTAL, QUAD6,
 
 	// 123
 	KEY, SCROLL, BIG_HEART, HEART_FRAGMENT, HAMMER, CRYSTAL, LANTERN, FIRE_STAFF, ITEM_SCEPTER, EXCALIBUR, BOOK, NECKLACE_RED, CREEPER4, NECKLACE_GREEN, NECKLACE_BLUE, TINY_VIAL, VIAL, GRAPNEL, SUPER_GLOVE, FLIPPER, BOOTS, CUP, PURSE, FLASK, FLASK_RED, FLASK_YELLOW, FLASK_BLUE,
@@ -225,6 +225,7 @@ public enum ElementDescription implements SpriteDescription {
 		case CHAIR:
 		case WOODEN_BAR:
 		case ROPE:
+		case STONE_PEDESTAL:
 		//case AMPHORA:	// if I enable this, it fails test CheckDisplaySorter#carryingItem
 			return true;
 		default:
@@ -390,7 +391,7 @@ public enum ElementDescription implements SpriteDescription {
 	
 	static public boolean isPlatform(SpriteDescription desc) {
 		return desc == WATER_LEAF || desc == PLATFORM 
-				|| desc == NATURE_PLATFORM || desc == ROPE || desc == PersoDescription.TURTLE;
+				|| desc == NATURE_PLATFORM || desc == ROPE || desc == PersoDescription.TURTLE || desc == STONE_PEDESTAL;
 	}
 	
 	public int getRadius() {
@@ -405,6 +406,8 @@ public enum ElementDescription implements SpriteDescription {
 			return 0;
 		case ROPE:
 		case SEWER_BARH: case SEWER_BARV:
+			return 5;
+		case STONE_PEDESTAL:
 			return 5;
 		default:
 			return 16;	// Arbitrary too high value

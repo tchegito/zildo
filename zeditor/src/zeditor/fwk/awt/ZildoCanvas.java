@@ -471,6 +471,7 @@ public class ZildoCanvas extends AWTOpenGLCanvas implements MapCapturer {
     		if ((typ == EntityType.PERSO && p_kind == SelectionKind.PERSOS) || 
     			(typ != EntityType.PERSO && p_kind == SelectionKind.SPRITES)) {
 	    		Zone z=entity.getZone();
+	    		z.incY1(-(int) entity.z);
 	    		if (p_zone != null) {
 	    		    if (filterRect.isCrossing(new Rectangle(z))) {
 	    			results.add(entity);

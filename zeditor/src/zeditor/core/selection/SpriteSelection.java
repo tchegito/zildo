@@ -178,6 +178,12 @@ public class SpriteSelection<T extends SpriteEntity> extends Selection {
 		}
 	}
 	
+	public void setZ(int p_value) {
+		for (SpriteEntity e : sprites) {
+			e.z = p_value;
+		}
+	}
+	
 	public void setFloor(int floor) {
 		sprites.forEach(s -> s.setFloor(floor));
 	}

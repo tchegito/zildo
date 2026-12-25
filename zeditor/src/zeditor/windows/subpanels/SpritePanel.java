@@ -78,6 +78,7 @@ public class SpritePanel extends JPanel {
 	JSpinner repeatY;
 	JLabel entityType;
 	JLabel floor;
+	JSpinner spinZ;
 	JTextField elementName;
 	JScrollPane scrollPane;
 	
@@ -109,7 +110,7 @@ public class SpritePanel extends JPanel {
 
 	@SuppressWarnings("serial")
 	private JPanel getSouthPanel() {
-		SizedGridPanel panel = new SizedGridPanel(9, 0);
+		SizedGridPanel panel = new SizedGridPanel(10, 0);
 
 		foreground = new JCheckBox(new AbstractAction() {
 			@Override
@@ -148,6 +149,8 @@ public class SpritePanel extends JPanel {
 		panelForegroundPushable.add(pushable);
 		panelForegroundPushable.add(new JLabel("Pushable")); 
 		panel.addComp(floor = new JLabel("Floor: "), panelForegroundPushable);
+		spinZ = new JSpinner(new SpinnerNumberModel(0, -1, 160, -1));
+		panel.addComp(new JLabel("Z"), spinZ);
 		
 		spinX = new JSpinner(new SpinnerNumberModel(0, -1, 16, -1));
 		spinY = new JSpinner(new SpinnerNumberModel(0, -1, 16, -1));
@@ -191,6 +194,7 @@ public class SpritePanel extends JPanel {
 		rotation.addActionListener(listener);
 		spinX.addChangeListener(listener);
 		spinY.addChangeListener(listener);
+		spinZ.addChangeListener(listener);
 		elementName.getDocument().addDocumentListener(listener);
 		
 		// Repeat fields
@@ -234,6 +238,7 @@ public class SpritePanel extends JPanel {
 			entityType.setText("");
 			spinX.setValue(0);
 			spinY.setValue(0);
+			spinZ.setValue(0);
 			spriteType.setSelectedIndex(0);
 			reverseHorizontal.setSelected(false);
 			reverseVertical.setSelected(false);
@@ -250,6 +255,7 @@ public class SpritePanel extends JPanel {
 			spriteType.setSelectedIndex(spriteLib.indexOf(p_entity.getDesc()));
 			spinX.setValue((int) p_entity.x % 16);
 			spinY.setValue((int) p_entity.y % 16);
+			spinZ.setValue((int) p_entity.z);
 			reverseHorizontal.setSelected(p_entity.reverse.isHorizontal());
 			reverseVertical.setSelected(p_entity.reverse.isVertical());
 			rotation.setSelectedIndex(p_entity.rotation.value);
@@ -307,6 +313,8 @@ public class SpritePanel extends JPanel {
 						sel.setRepeatX(val);
 					} else if (comp == repeatY) {
 						sel.setRepeatY(val);
+					} else if (comp == spinZ) {
+						sel.setZ(val);
 					}
 					// Wrap values (only for addX, addY)
 					if (comp == spinX || comp == spinY) {

@@ -1106,6 +1106,7 @@ public class Area implements EasySerializable {
 				}
 				p_file.put((int) entity.x);
 				p_file.put((int) entity.y);
+				p_file.put((int) entity.z);
 				if (nbFloors > 1) {
 					p_file.put((byte) entity.floor);	// Default floor
 				}
@@ -1294,6 +1295,7 @@ public class Area implements EasySerializable {
 			for (int i = 0; i < n_sprites; i++) {
 				int x = p_buffer.readInt() + efficientScrollOffset.x * 16;
 				int y = p_buffer.readInt() + efficientScrollOffset.y * 16;
+				int z = p_buffer.readInt();
 				floor = 1;
 				if (nbFloors > 1) {
 					floor = p_buffer.readByte();
@@ -1355,6 +1357,7 @@ public class Area implements EasySerializable {
 					if (shouldSpawn) {
 						entity = spriteManagement.spawnSprite(desc, x, y, false, Reverse.fromInt(reverse),
 								false);
+						entity.z = z;
 						if ((multi & SpriteEntity.FOREGROUND) != 0) {
 							entity.setForeground(true);
 						}

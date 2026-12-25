@@ -282,6 +282,14 @@
 		    <perso who="poulpa" action="poulpa"/>
 		</condition>
 		
+	   	<condition name="natureb3">
+	   	    <perso who="plant1" action="bitey"/>
+	   	    <perso who="plant2" action="bitey"/>
+	   	    <if expQuest="!natureb3_takeKey">
+	   	    	<markQuest name="natureb3_kill" value="false"/>
+	   	    </if>
+	   	</condition>
+   	
 		<condition name="natureb4" exp="!splitPoulpa">
 		    <spawn who="poulpa" type="POULPA" info="NEUTRAL" pos="254,223"/>
 		    <perso who="poulpa" action="poulpa"/>
@@ -295,13 +303,24 @@
 	        <tile pos="9,4" action="blueRain" unblock="true"/>
 	    </condition>
 
-				<condition name="natureb6">
+		<condition name="natureb6">
 		    <perso who="iceGuy" action="elemIce"/>
 		</condition>
 		
 		<condition name="natureb7">
 		    <perso who="bitey1" action="bitey"/>
 		    <perso who="bitey2" action="bitey"/>
+		</condition>
+		
+		<condition name="natureb8">
+		    <if expQuest="natureb8_slab1">
+		        <activate what="doorNorth" value="false"/>
+	   	        <activate what="doorEast" value="true"/>
+		    </if>
+		    <if expQuest="natureb8_slab2">
+		        <activate what="doorNorth" value="true"/>
+	   	        <activate what="doorEast" value="false"/>
+		    </if>
 		</condition>
 		
 		<condition name="natureb9">
@@ -757,6 +776,38 @@
    	        <speak who="poulpa" text="natureb2.poulpa2"/>
    	        <moveTo who="poulpa" pos="255,-10" unblock="true"/>
    	        <focus who="zildo" delta="true"/>
+   	    </action>
+   	</quest>
+   	
+   	<quest name="natureb3_kill">
+   		<trigger>
+   		    <location name="natureb3"/>
+   		    <dead who="plant1,plant2"/>
+   		</trigger>
+   		<action>
+   		    <music />
+   		    <wait value="20"/>
+   		    <sound name="Sort"/>
+   		    <animation what="stars" type="STAR_TRAIL" pos="158,37"/>
+   		    <moveTo what="stars" pos="60,50" delta="true"/>
+   		    <moveTo what="stars" pos="-120,50" delta="true"/>
+   		    <moveTo what="stars" pos="223,181"/>
+   		    <wait value="5"/>
+   		    <remove what="stars"/>
+   		    <sound name="ChestAppears"/>
+		    <spawn type="SMOKE" pos="223,181" alphaA="-0.1"/>
+		    <spawn type="KEY" pos="223,181"/>
+		    <music name="Nature"/>
+   		</action>
+   	</quest>
+   		
+   	<quest name="natureb3_takeKey" locked="false">
+   	    <trigger>
+   	        <location name="natureb3"/>
+   		    <!-- <take item="KEY"/> -->
+   	    </trigger>
+   	    <action>
+   	        
    	    </action>
    	</quest>
    	

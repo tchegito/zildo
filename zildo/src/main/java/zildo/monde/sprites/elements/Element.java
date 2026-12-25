@@ -922,6 +922,7 @@ public class Element extends SpriteEntity {
 			case STONE_HEAVY:
 				return DamageType.BIG_BLUNT;
 			case FIRE_BALL:
+			case PROJ_LAVA:
 				return DamageType.FIRE;
 			case FIRE_SPIRIT1:
 				return DamageType.HARMLESS;
@@ -1190,10 +1191,11 @@ public class Element extends SpriteEntity {
 	@Override
 	public String toString() {
 		String s = (name != null ? (name+"\n") : "") + x + ", " + y;
-		if (nBank == SpriteBank.BANK_ELEMENTS) {
-			return s + " (id=" + id+", " + desc + ")";
+		s += " (id=" + id+", " + desc + ")";
+		if (z != 0) {
+			s+= " z="+z;
 		}
-		return s + " (id=" + id + ", " + desc + ")";
+		return s;
 	}
 	
 	public Point getDefaultSize() {
