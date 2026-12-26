@@ -744,6 +744,14 @@ public class PersoPlayer extends Perso {
 			z+=vz; 
 			y+=vy;
 			x+=vx;
+			SpriteEntity colliding = EngineZildo.spriteManagement.collidingSprite((int)x, (int)y,  this);
+			if (colliding != null && colliding.getDesc() != null) {
+				// Hero didn't collide before, but with this added movement he does. So we must take it back to a secure location
+				bottomZ = (int) (colliding.z + ((ElementDescription)colliding.getDesc()).getZ());
+				checkPlatformUnder();
+				land();
+				bottomZ = (int) colliding.z;
+			}
 			// Animate character when he jumps
 			if (pos_seqsprite == -1) pos_seqsprite = 1;
 			if (z > bottomZ) {
@@ -813,19 +821,18 @@ public class PersoPlayer extends Perso {
 				mouvement = MouvementZildo.TOMBE;
 				if (az == 0) az = -0.1f;
 			}
-			SpriteDescription platformDesc = onPlatform != null ? onPlatform.getDesc() : null;
 			shadow.setVisible(true);
 			shadow.setX(x);
 			shadow.setY(y);
 			// Laying on a rope, shadow should be below
-			shadow.setZ(platformDesc == ElementDescription.ROPE ? 0 : tileBottomZ);
+			shadow.setZ(vehicleUnder == ElementDescription.ROPE ? 0 : Math.max(bottomZ, tileBottomZ));
 			int seqPos = 0;
 			
 			shiftWetFeet = -1 + 3;
 
 			// When squirrel is on a top of a high stump, he have to be foregound
 			// Idem when it's on the turtle
-			setForeground(z >= 8 || isOnPlatform());
+			//setForeground(z >= 8 || isOnPlatform());
 
 			switch (angle) {
 			case NORD:
@@ -1982,6 +1989,10 @@ public class PersoPlayer extends Perso {
 			roxyPower = EngineZildo.scriptManagement.isQuestDone("nature_sorcerer_power");
 		}
 		return roxyPower;
+	}
+	
+	public Element getShadow() {
+		return shadow;
 	}
 	
 	@Override

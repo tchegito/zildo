@@ -26,6 +26,7 @@ public class CustomizableElementChained extends ElementChained {
 		
 		// For collision be handled correctly, in case this object should be affected by a mover
 		desc = matrix.getDesc();
+		linkedPerso = matrix.getLinkedPerso();
 	}
 
 	protected Element createOne(int p_x, int p_y) {

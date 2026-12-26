@@ -138,6 +138,7 @@ public abstract class Perso extends Element {
 
 	// Convenient variable, for optimization
 	int bottomZ; // 'z' coordinate under the current character's location
+	SpriteDescription vehicleUnder;
 	TileNature nature;
 
 	public Item weapon;
@@ -669,31 +670,41 @@ public abstract class Perso extends Element {
 	 * current character.
 	 **/
 	protected boolean checkPlatformUnder() {
+		vehicleUnder = null;
 		// Check sprite collision
 		for (SpriteEntity entity : EngineZildo.spriteManagement.getWalkableEntities()) {
 			// found a platform. Is perso on it ?
 			Mover vehicle = entity.getMover();
 			Zone zz = vehicle.getZone();
-			float diffZ = z - vehicle.getFlatZ();
+			float diffZ = z - (vehicle.getFlatZ() + (int) entity.z);
 			if (zz.isInto((int) x, (int) y)) {
 				// Declare entity is on the mover only if Z matches
-				if (0 <= diffZ && diffZ < 0.5) { // 0 <= DiffZ < 0.5
-					bottomZ = vehicle.getFlatZ();
-					boolean justLinked = vehicle.linkEntity(this);
-					if (justLinked) {
-						String mapName = EngineZildo.mapManagement.getCurrentMap().getName();
-						TriggerElement trigger = TriggerElement.createLocationTrigger(mapName, null, entity.getName(),
-								-1, floor);
-						EngineZildo.scriptManagement.trigger(trigger);
-						onPlatform = entity;
+				bottomZ = vehicle.getFlatZ() + (int) entity.z;	// Maybe do that only if hero is ABOVE vehicle
+				vehicleUnder = entity.getDesc();
+				if (!EngineZildo.spriteManagement.collideSprite((int) x, (int) y, this) || (diffZ < 0 && Math.abs(diffZ) < 0.2f)) {
+					if (-0.5 <= diffZ && diffZ < 0.5 && vz <= 0) { // 0 <= DiffZ < 0.5
+						if (onPlatform != null && onPlatform != entity) {
+							onPlatform.getMover().unlinkEntity(this);
+						}
+						boolean justLinked = vehicle.linkEntity(this);
+						if (justLinked) {
+							onPlatform = entity;
+						}
+	
 					}
-
-					return true;
 				}
 			} else if (onPlatform != null && vehicle.isOnIt(this)) {
 				vehicle.unlinkEntity(this);
 				onPlatform = null;
 			}
+
+		}
+		if (onPlatform != null) {
+			String mapName = EngineZildo.mapManagement.getCurrentMap().getName();
+			TriggerElement trigger = TriggerElement.createLocationTrigger(mapName, null, onPlatform.getName(),
+					-1, floor);
+			EngineZildo.scriptManagement.trigger(trigger);
+			return true;
 		}
 		return false;
 	}
@@ -1342,7 +1353,8 @@ public abstract class Perso extends Element {
 				pathFinder.setUnstoppable(true);
 			}
 		}
-		z = bottomZ;
+		// Be careful to that: in the case where hero falls to a lower Z, we want him to fall smoothly
+		if (Math.abs(z - bottomZ) < 0.9f) z = bottomZ;
 		az = 0;
 		vz = 0;
 		setMouvement(MouvementZildo.VIDE); // Jump is over, get back to regular movement
@@ -1393,7 +1405,7 @@ public abstract class Perso extends Element {
 	 */
 	public void moveJump() {
 		int nbStep = angle == Angle.SUD ? 40 : 32;
-		if (getAttente() >= nbStep) {
+		if (getAttente() > nbStep) {
 			land();
 			if (action == null) {
 				attente = 0;

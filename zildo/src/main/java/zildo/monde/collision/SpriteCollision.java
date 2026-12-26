@@ -47,21 +47,19 @@ public class SpriteCollision {
 	
 	int[][] presences;
 	
-	Point[] patchCoords;
+	Point[] patchCoordsZildo;
+	Point[] patchCoordsRoxy;	// Roxy as a squirrel
 	CycleIntBuffer indexSpr;
 	
+	// [(-4, -2), (4, -2), (-4, 0), (4, 0)]
 	/**
 	 * Constructor
 	 */
 	public SpriteCollision() {
 		presences = new int[64*16][64*16];
 		
-		patchCoords = new Point[4];
-		for (int i=0;i<4;i++) {
-			int cx = i % 2;
-			int cy = i / 2;
-			patchCoords[i] = new Point((cx*2 - 1) * 4, ((cy*2 - 1) * 2));
-		}
+		patchCoordsZildo = new Point[] { new Point(-4, -2), new Point(4, -2), new Point(-4, 2), new Point(4, 2) };
+		patchCoordsRoxy = new Point[] { new Point(-4, -2), new Point(4, -2), new Point(-4, 0), new Point(4, 0) };
 		// Spriteentity'ID are less than 512
 		indexSpr = new CycleIntBuffer(512);
 	}
@@ -125,44 +123,12 @@ public class SpriteCollision {
 		}
 	}
 	
-	public SpriteEntity getCollidingSpriteAt(int tx, int ty, SpriteEntity entityRef) {
-		int refId = -1;
-		if (entityRef != null) {
-			refId = entityRef.getId();
+	Point[] getPatchCoordsFromEntityRef(SpriteEntity entityRef) {
+		Point[] patchCoords = patchCoordsZildo;
+		if (entityRef.isZildo() && ((PersoPlayer)entityRef).isSquirrel()) {
+			patchCoords = patchCoordsRoxy;
 		}
-		boolean found = false;
-		Element elem = null;
-		
-		for (int i=0;i<patchCoords.length && !found;i++) {
-			Point p = patchCoords[i];
-			
-			if (!isOutOfBounds(tx + p.x, ty + p.y)) {
-				int id = presences[ty + p.y][tx + p.x];
-				if (id != 0 && id != refId) {
-					found = true;
-
-					// Check if element is linked to entityRef
-					SpriteEntity entity = SpriteEntity.fromId(SpriteEntity.class, id);
-					if (entity == null) {	// Entity doesn't exist anymore
-						presences[ty + p.y][tx + p.x] = -1;
-						found = false;
-					} else {
-						if (entity.getEntityType().isElement()) {
-							elem = (Element) entity;
-							if (elem.getLinkedPerso() == entityRef) {
-								continue;
-							}
-						}
-					}
-					
-					if (entity != null) {
-						return entity;
-					}
-				}
-			}
-		}
-		
-		return null;
+		return patchCoords;
 	}
 	
 	/**
@@ -182,6 +148,7 @@ public class SpriteCollision {
 		boolean found = false;
 		Element elem = null;
 		SpriteEntity entity = null;
+		Point[] patchCoords = getPatchCoordsFromEntityRef(entityRef);
 		for (int i=0;i<patchCoords.length && !found;i++) {
 			Point p = patchCoords[i];
 			
@@ -198,7 +165,8 @@ public class SpriteCollision {
 							SpriteDescription desc = entity.getDesc();
 							if (desc instanceof ElementDescription) {
 								ElementDescription elemDesc = (ElementDescription) desc;
-								if (elemDesc.getZ() <= elementRef.z) {
+								if ((entity.z + elemDesc.getZ()) <= elementRef.z) {
+									// Character is above the element, so let him go
 									entity = null;
 									continue;
 								}
