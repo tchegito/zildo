@@ -24,6 +24,8 @@ import java.util.Map;
 
 import zildo.monde.sprites.SpriteEntity;
 import zildo.monde.sprites.SpriteModel;
+import zildo.monde.sprites.desc.ElementDescription;
+import zildo.monde.sprites.desc.EntityType;
 import zildo.monde.sprites.desc.PersoDescription;
 import zildo.monde.sprites.elements.Element;
 import zildo.monde.sprites.elements.ElementPlaceHolder;
@@ -156,7 +158,16 @@ public class Mover {
 		return flatZ;
 	}
 	
+	Zone currentZone;
+	
 	public Zone getZone() {
+		// Try to use the cached value instead of recomputing each time a fixed one
+		if (mobile.getEntityType() == EntityType.ELEMENT && currentZone != null) {
+			Element mobileElement = (Element)mobile;
+			if (!mobileElement.getDesc().isNotFixe() || mobileElement.getDelta().isEmpty()) {
+				return currentZone;
+			}
+		}
 		Pointf middle = new Pointf(mobile.x, mobile.y); //mobile.getCenter();
 		SpriteModel model = mobile.getSprModel();
 		Pointf size;
@@ -170,13 +181,18 @@ public class Mover {
 		} else {
 			size = new Pointf(model.getTaille_x(), model.getTaille_y());
 		}
+		int coeffFlatZ = 1;
+		if (mobile.getDesc() == ElementDescription.STONE_PEDESTAL) {
+			coeffFlatZ = 0;
+			size.y -= getFlatZ();
+		}
 		middle.add(-size.x / 2f,  - size.y);
 		if (mobile.repeatY > 1 || mobile.repeatX > 1) {
 			size.x *= mobile.repeatX;
 			size.y *= mobile.repeatY;
 		}
-		Zone zz = new Zone(middle.x, middle.y + getFlatZ(), size.x, size.y);
-		return zz;
+		currentZone = new Zone(middle.x, middle.y + getFlatZ() * coeffFlatZ, size.x, size.y);
+		return currentZone;
 	}
 	
 	public Pointf getSpeed() {

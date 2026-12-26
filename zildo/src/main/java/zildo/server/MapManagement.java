@@ -372,7 +372,7 @@ public class MapManagement {
 			}
 		}
 		// 3) Collision with sprites
-		if (EngineZildo.spriteManagement.collideSprite((int) tx, (int) ty, quelElement))
+		if (quelElement != null && EngineZildo.spriteManagement.collideSprite((int) tx, (int) ty, quelElement))
 			return true;
 
 		// 4) Collision with chaining point for NPC (aka PNJ in french)
@@ -437,7 +437,7 @@ public class MapManagement {
 		if (p.isOnPlatform()) {
 			for (SpriteEntity entity : EngineZildo.spriteManagement.getWalkableEntities()) {
 				if (entity.getMover().isOnIt(p)) {
-					bottomZ = Math.max(bottomZ, entity.getMover().getFlatZ());
+					bottomZ = Math.max(bottomZ, (int) entity.z + entity.getMover().getFlatZ());
 				}
 			}
 		}

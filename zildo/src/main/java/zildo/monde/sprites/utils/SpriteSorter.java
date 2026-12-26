@@ -23,6 +23,7 @@ package zildo.monde.sprites.utils;
 import zildo.fwk.gfx.EngineFX;
 import zildo.monde.sprites.SpriteEntity;
 import zildo.monde.sprites.SpriteModel;
+import zildo.monde.sprites.desc.ElementDescription;
 import zildo.monde.sprites.persos.Perso;
 import zildo.resource.Constantes;
 
@@ -132,14 +133,17 @@ public class SpriteSorter {
 				// just for filling the sort array
 				int height = sprite.rotation.isWidthHeightSwitched() ? spr.getTaille_x() : spr.getTaille_y();
 				y+=height - 3 + 2;
-				// Adjustment for turtle: if squirrel jumps on it, it must be displayed before turtle
-				// See TestSpriteDisplay unit tests for further information
-				if (sprite.isZildo()) y+=sprite.z*2;
-				// Adjustment so hero is displayed UNDER platform when he falls into pit/lava
-				if (sprite.isZildo() && sprite.zoom < 250) y = 0;
-				
+
 				if (sprite.getEntityType().isPerso()) {
 					Perso perso = (Perso) sprite;
+					// Adjustment for turtle: if squirrel jumps on it, it must be displayed before turtle
+					// See TestSpriteDisplay unit tests for further information
+					if (perso.isZildo()) {
+						//y+=sprite.z + sprite.getSprModel().getTaille_y();
+						// Adjustment so hero is displayed UNDER platform when he falls into pit/lava
+						if (perso.zoom < 250) y = 0;
+						// Set shadow with the same display order as character
+					}
 					if ((perso.getFlagBehavior() & FlagPerso.F_UNDERGROUND) != 0) {
 						y = 0;	// Underground sprites are displayed first (ex: buried mole)
 					}
@@ -153,7 +157,7 @@ public class SpriteSorter {
 				y = -1;	// Doesn't display it => it's outside the camera
 			}
 		}
-	
+		
 		// Find a placement for the entity in the sort array
 		// 1) Try all positions on a row
 		// 2) Go the next row and do it again, until we reach the last one
@@ -209,9 +213,14 @@ public class SpriteSorter {
 						SpriteEntity entity=tab_tri[i][position];
 						if (entity == null)
 							break;
+						// Tricky here: to handle case where hero is on top of sprites, we consider it
+						// as 'foreground' which will be displayed AFTER sprites below
+						// It's needed by the squirrel jumping everywhere.
+						boolean fg = entity.isForeground() || 
+								(entity.z > 0 && (entity.isZildo() || entity.getDesc() == ElementDescription.SHADOW_SMALL));
 						if (entity.getFloorForSort() == floor && (
-								(!entity.isForeground() && phase==0) ||
-								( entity.isForeground() && phase==1) ) ) {
+								(!fg && phase==0) ||
+								( fg && phase==1) ) ) {
 							// We got an entity : store it into return array
 							int linkVertices = entity.getLinkVertices();
 							int nbEntity = entity.repeatX * entity.repeatY;
