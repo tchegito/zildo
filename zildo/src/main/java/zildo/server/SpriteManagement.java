@@ -131,7 +131,7 @@ public class SpriteManagement extends SpriteStore {
 		} else if (desc == ElementDescription.DYNAMITE) {
 			element = new ElementDynamite(x, y, z, issuer);
 		} else {
-    		if (desc == ElementDescription.PORTAL_KEY) {
+    		if (desc == ElementDescription.PORTAL_KEY || desc == ElementDescription.KEY) {
     			// Handle this in a more generic way
     			element = new ElementGoodies();
     		} else {
@@ -477,55 +477,57 @@ public class SpriteManagement extends SpriteStore {
 	public SpriteEntity createSprite(SpriteDescription desc, int x, int y,
 			boolean p_foreground, Reverse p_reverse, boolean p_adjustPos) {
 
-		if (desc.isPushable() || desc == ElementDescription.STONE_HEAVY) { // || nSpr == 179) {
-			// Particular sprite (Block that Zildo can move, chest...)
-			return createElement(desc, x, y, 0, Reverse.NOTHING, Rotation.NOTHING, null); // + spr.getTaille_y() / 2 - 3,
-					//0);
-		}
-
-		// SpriteEntity informations
 		SpriteEntity entity;
-		ElementDescription elemDesc=null;
-		if (desc instanceof ElementDescription) {
-			elemDesc=(ElementDescription) desc;
-		}
-		boolean weapon = false;
-		if (elemDesc != null) {
-			ItemKind kind = ItemKind.fromDesc(elemDesc);
-			weapon = kind != null && kind.isWeapon();
-		}
-		if (!p_foreground && weapon) {
-			entity = new ElementWeapon(x, y);
-		} else if (desc == ElementDescription.LAUNCHER1) {
-			entity = new ElementLauncher(x, y);
-			entity.setAjustedX(x);
-			entity.setAjustedY(y);
-		} else if (desc.getBank() == SpriteBank.BANK_GEAR && !desc.isOnGround()) {
-			entity = new ElementGear(x, y);
-			entity.setAjustedX(x);
-			entity.setAjustedY(y);
-		} else if (desc == ElementDescription.CAULDRON1) {
-			entity = new ElementImpact(x, y - 4, ImpactKind.CAULDRON, null);
-			entity.z = 0;	// Default is z=4 for ElementImpact
+		if (desc.isPushable() || desc == ElementDescription.STONE_HEAVY || desc == ElementDescription.STONE_PEDESTAL) { // || nSpr == 179) {
+			// Particular sprite (Block that Zildo can move, chest...)
+			entity = createElement(desc, x, y, 0, Reverse.NOTHING, Rotation.NOTHING, null); // + spr.getTaille_y() / 2 - 3,
+					//0);
 		} else {
-		    entity = new SpriteEntity(x, y, true);
-		    int adjustX = 0;
-		    int adjustY = 0;
-		    SpriteModel spr = getSpriteBank(desc.getBank()).get_sprite(desc.getNSpr());
-		    adjustX = -(spr.getTaille_x() >> 1);
-		    if (p_adjustPos) {
-		    	adjustY = -(spr.getTaille_y() >> 1);
-		    } else {
-		    	adjustY = -spr.getTaille_y();
-		    }
-		    entity.setAjustedX(x + adjustX);
-		    entity.setAjustedY(y + adjustY);
-		}
-		
-		entity.setDesc(desc);
-		entity.setForeground(p_foreground);
 
-		entity.reverse=p_reverse;
+			// SpriteEntity informations
+			
+			ElementDescription elemDesc=null;
+			if (desc instanceof ElementDescription) {
+				elemDesc=(ElementDescription) desc;
+			}
+			boolean weapon = false;
+			if (elemDesc != null) {
+				ItemKind kind = ItemKind.fromDesc(elemDesc);
+				weapon = kind != null && kind.isWeapon();
+			}
+			if (!p_foreground && weapon) {
+				entity = new ElementWeapon(x, y);
+			} else if (desc == ElementDescription.LAUNCHER1) {
+				entity = new ElementLauncher(x, y);
+				entity.setAjustedX(x);
+				entity.setAjustedY(y);
+			} else if (desc.getBank() == SpriteBank.BANK_GEAR && !desc.isOnGround()) {
+				entity = new ElementGear(x, y);
+				entity.setAjustedX(x);
+				entity.setAjustedY(y);
+			} else if (desc == ElementDescription.CAULDRON1) {
+				entity = new ElementImpact(x, y - 4, ImpactKind.CAULDRON, null);
+				entity.z = 0;	// Default is z=4 for ElementImpact
+			} else {
+			    entity = new SpriteEntity(x, y, true);
+			    int adjustX = 0;
+			    int adjustY = 0;
+			    SpriteModel spr = getSpriteBank(desc.getBank()).get_sprite(desc.getNSpr());
+			    adjustX = -(spr.getTaille_x() >> 1);
+			    if (p_adjustPos) {
+			    	adjustY = -(spr.getTaille_y() >> 1);
+			    } else {
+			    	adjustY = -spr.getTaille_y();
+			    }
+			    entity.setAjustedX(x + adjustX);
+			    entity.setAjustedY(y + adjustY);
+			}
+			
+			entity.setDesc(desc);
+			entity.setForeground(p_foreground);
+	
+			entity.reverse=p_reverse;
+		}
 		
 		// Store walkable entities
 		if (ElementDescription.isPlatform(desc)) {

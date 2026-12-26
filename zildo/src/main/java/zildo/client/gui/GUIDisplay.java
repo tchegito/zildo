@@ -983,6 +983,11 @@ public class GUIDisplay {
 			}
 		}
 
+		// Keys
+		if (zildo.getCountKey() > 0) {
+			guiSpritesSequence.addSprite(FontDescription.GUI_KEY, 211 - 28, GUI_Y + 2);
+			displayNumber(zildo.getCountKey(), 1, 201 - 28, GUI_Y);
+		}
 		// Money
 		if (zildo.who.canInventory) {
 			guiSpritesSequence.addSprite(FontDescription.GUI_RUPEE, 97, GUI_Y);
@@ -1011,11 +1016,6 @@ public class GUIDisplay {
 				displayNumber(zildo.getCountArrow(), 2, 164 - 16, GUI_Y);
 			}
 			
-			// Keys
-			if (zildo.getCountKey() > 0) {
-				guiSpritesSequence.addSprite(FontDescription.GUI_KEY, 211 - 28, GUI_Y + 2);
-				displayNumber(zildo.getCountKey(), 1, 201 - 28, GUI_Y);
-			}
 			if (zildo.getCountNettleLeaf() >= 0) {
 				guiSpritesSequence.addSprite(ElementDescription.NETTLE_LEAF, 241 - 28, GUI_Y + 1);
 				displayNumber(zildo.getCountNettleLeaf(), 2, 231 - 28, GUI_Y);
