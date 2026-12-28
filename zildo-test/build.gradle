@@ -9,6 +9,8 @@ version = '1.0'
 // Accept environment variable to define DATA folder
 test {
 	systemProperty "ZILDO_DATA", System.getProperty("ZILDO_DATA")
+	// Propagate the gradle profile IC
+	systemProperty 'IC', project.hasProperty('IC')
 	maxParallelForks = 1
 	maxHeapSize = "1280m"
 	forkEvery 20
