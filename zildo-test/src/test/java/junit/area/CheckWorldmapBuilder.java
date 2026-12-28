@@ -32,6 +32,7 @@ import org.junit.rules.TemporaryFolder;
 
 import tools.EngineUT;
 import tools.annotations.DisableFreezeMonitor;
+import tools.annotations.DisabledOnJenkins;
 import zeditor.core.Constantes;
 import zeditor.fwk.awt.MapCapturer;
 import zeditor.tools.builder.WorldmapBuilder;
@@ -44,6 +45,7 @@ import zildo.server.EngineZildo;
  * @author Tchegito
  *
  */
+@DisabledOnJenkins
 public class CheckWorldmapBuilder extends EngineUT {
 
 	

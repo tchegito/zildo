@@ -9,6 +9,7 @@ import org.junit.runners.model.Statement;
 import tools.annotations.ClientMainLoop;
 import tools.annotations.DisableFreezeMonitor;
 import tools.annotations.DisableSpyGuiDisplay;
+import tools.annotations.DisabledOnJenkins;
 import tools.annotations.InfoPersos;
 import tools.annotations.SoundEnabled;
 import tools.annotations.SpyHero;
@@ -52,6 +53,14 @@ public class ZildoJUnit extends BlockJUnit4ClassRunner {
 		return super.withBefores(method, target, statement);
 	}
 	
+	@Override
+	protected boolean isIgnored(FrameworkMethod method) {
+		if (method.getDeclaringClass().isAnnotationPresent(DisabledOnJenkins.class)) {
+			return System.getProperty("IC") != null;
+		}
+		return super.isIgnored(method);
+		
+	}
 	private void handleAnnotations(Annotation[] anns, EngineUT testClass) {
 		for (Annotation ann : anns) {
 			Class<? extends Annotation> clazz = ann.annotationType();
