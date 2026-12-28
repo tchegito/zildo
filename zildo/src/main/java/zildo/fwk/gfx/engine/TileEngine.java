@@ -310,7 +310,7 @@ public abstract class TileEngine {
 								updateTile(mesh, back2, x, y, floor, n_motif, changed);
 							} else if (lowerCase != null) {
 								if (lowerCase.getBackTile2() != null) {
-									updateTile(mesh, lowerCase.getBackTile2(), x, y, floor, lowerCase.getBackTile2().index, changed);
+									updateTile(mesh, lowerCase.getBackTile2(), x, y, floor-1, lowerCase.getBackTile2().index, changed);
 								} else {
 									updateTile(mesh, lowerCase.getBackTile(), x, y, floor, lowerCase.getBackTile().index, changed);
 								}

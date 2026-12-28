@@ -328,6 +328,7 @@
 		    <pos who="turtle2" pos="360+22, 120"/>
 		    <pos who="turtle3" pos="360, 120+22"/>
 		    <pos who="turtle4" pos="360-22, 120"/>
+		    <markQuest name="natureb9_slab" value="false"/>
 		    <perso who="turtle1" action="turtleRotation(0)"/>
   		    <perso who="turtle2" action="turtleRotation(1)"/>
    		    <perso who="turtle3" action="turtleRotation(2)"/>
@@ -882,7 +883,7 @@
    	
    	<quest name="natureb9_slab" locked="false">
    	    <trigger>
-   	        <location name="natureb9" tilePos="42,7"/>
+   	        <location name="natureb9" tilePos="22,7"/>
    	    </trigger>
    	    <action>
    	       	<sound name="Switch"/>
@@ -1350,7 +1351,7 @@
 	    <loop>
    			<var name="loc:found" value="0"/>
    			<!-- Look for hero around him -->
-   	        <lookFor who="self" info="ZILDO" sight="true" radius="6">
+   	        <lookFor who="self" info="ZILDO" sight="false" radius="6">
 				<var name="loc:found" value="1"/>
 		    </lookFor>
 			<if exp="loc:found=1">

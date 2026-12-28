@@ -25,6 +25,7 @@ import static zildo.server.EngineZildo.hasard;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -340,10 +341,19 @@ public class Area implements EasySerializable {
 			return TileNature.BOTTOMFLOOR;
 		}
 		if (Tile.isBottomLess(val, back2Val)) {
-			return TileNature.BOTTOMLESS;
+			int ref = temp.getBackTile2() != null ? temp.getBackTile2().bank : temp.getBackTile().bank;
+			switch (ref) {
+			case 9:	// Nature palace
+				return TileNature.BOTTOMLESS;
+			default:
+				return TileNature.BOTTOMLESS_LAVA;
+			}
 		}
 		if (Tile.isBottomJump(val)) {
 			return TileNature.BOTTOMJUMP;
+		}
+		if (Tile.isBottomNoJump(val)) {
+			return TileNature.BOTTOMNOJUMP;
 		}
 		if (val == Tile.T_BUSH) {
 			return TileNature.BUSH;
@@ -1522,6 +1532,10 @@ public class Area implements EasySerializable {
 		if (p_spawn) {
 			map.correctTrees();
 		}
+		if (!zeditor) {
+			map.applyBottomLessTiles();
+		}
+		
 		return map;
 	}
 
@@ -1911,5 +1925,49 @@ public class Area implements EasySerializable {
 	@Override
 	public String toString() {
 		return name+" ("+dim_x+"x"+dim_y+")";
+	}
+	
+	/**
+	 * It gets very complicated when hero is falling in void.
+	 * There are tiles marked as BOTTOMLESS where hero should fall.
+	 * But in his fall, he will keep moving forward, and possibly, reach another tile where
+	 * he has to appear ABOVE.
+	 * So we have to handle tiles on the map which are one floor below. As it's tedious to design
+	 * with the mapeditor, here is an algorithm which sets up the map in order to work well.
+	 */
+	private void applyBottomLessTiles() {
+		List<Integer> bottomLessToFix = Arrays.asList(256*9+41, 256*9+40, 256*9+34);
+		for (int dy = 0 ; dy < dim_y ; dy++) {
+			for (int dx = 0; dx < dim_x; dx++) {
+				Case c0 = get_mapcase(dx, dy, 0);
+				Case c1 = get_mapcase(dx, dy, 1);
+				if (c1 != null && bottomLessToFix.contains(c1.getBackTile().getValue())) {
+					Tile t1 = c1.getBackTile();
+					boolean removeFloor1 = false;
+					if (c0 == null) {
+						c0 = new Case();
+						Tile t0 = new Tile(c1.getBackTile().getValue(), c0);
+						c0.setBackTile(t0);
+						set_mapcase(dx, dy, (byte) 0, c0);
+						if (c1.getBackTile2() != null && c1.getBackTile2().index == 34) {
+							Tile t0back2 = new Tile(c1.getBackTile2().getValue(), c0);
+							c0.setBackTile2(t0back2);
+							removeFloor1 = true;
+						}
+					}
+					if (c1.getBackTile2() != null) {
+						// This particular tile value tells the display engine:
+						// "there's a tile below that you should render first"
+						t1.bank = 6;
+						t1.index =36;
+						if (removeFloor1) {
+							c1.setBackTile2(null);
+						}
+					} else {
+						set_mapcase(dx, dy, (byte) 1, null);
+					}
+				}
+			}
+		}
 	}
 }

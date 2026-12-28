@@ -518,7 +518,7 @@ public class SpriteEntity extends Identified implements Cloneable,
 	public String toString() {
 		StringBuffer sb = new StringBuffer();
 		sb.append("Entity id=" + id + "\nx=" + x + "\ny=" + y + "\nnSpr="
-				+ nSpr + "\nvisible=" + visible);
+				+ nSpr + "\ndesc=" + desc+"\nvisible=" + visible);
 		return sb.toString();
 	}
 

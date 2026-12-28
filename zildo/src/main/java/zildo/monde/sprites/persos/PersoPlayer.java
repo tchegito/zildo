@@ -644,7 +644,6 @@ public class PersoPlayer extends Perso {
 		// Initialization of convenient variables
 		bottomZ = getBottomZ();
 		nature = getCurrentTileNature();
-		
 		// If zildo's dead, don't display him
 		if (getPv() <= 0) {
 			if (EngineZildo.game.multiPlayer) {
@@ -831,7 +830,8 @@ public class PersoPlayer extends Perso {
 			shiftWetFeet = -1 + 3;
 
 			// When squirrel is on a top of a high stump, he have to be foregound
-			// Idem when it's on the turtle
+			// Idem when it's on the turtle or nature platform
+			setForeground(isOnPlatform());
 			//setForeground(z >= 8 || isOnPlatform());
 
 			switch (angle) {

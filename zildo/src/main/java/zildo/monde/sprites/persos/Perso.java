@@ -681,7 +681,7 @@ public abstract class Perso extends Element {
 				// Declare entity is on the mover only if Z matches
 				bottomZ = vehicle.getFlatZ() + (int) entity.z;	// Maybe do that only if hero is ABOVE vehicle
 				vehicleUnder = entity.getDesc();
-				if (!EngineZildo.spriteManagement.collideSprite((int) x, (int) y, this) || (diffZ < 0 && Math.abs(diffZ) < 0.2f)) {
+				if (entity != onPlatform && !EngineZildo.spriteManagement.collideSprite((int) x, (int) y, this) || (diffZ < 0 && Math.abs(diffZ) < 0.2f)) {
 					if (-0.5 <= diffZ && diffZ < 0.5 && vz <= 0) { // 0 <= DiffZ < 0.5
 						if (onPlatform != null && onPlatform != entity) {
 							onPlatform.getMover().unlinkEntity(this);
@@ -726,22 +726,22 @@ public abstract class Perso extends Element {
 		int cx = (int) (x / 16);
 		int cy = (int) (y / 16);
 		Area area = EngineZildo.mapManagement.getCurrentMap();
-		boolean bottomLess = area.isCaseBottomLess(cx, cy, floor);
 		Tile tile = area.readmap(cx, cy, false, floor);
 		if (tile == null) {
 			if (floor > 0) {
 				// To handle properly collision in dragon's cave (juste on the dragon's edge)
 				tile = area.readmap(cx, cy, false, floor - 1);
-				if (tile != null && tile.bank == 9) {	// Apply this only in Nature Palace. Not very elegant I confess ...
+				if (tile != null && tile.bank == 9 && z < 1 && vehicleUnder == null) {	// Apply this only in Nature Palace. Not very elegant I confess ...
 					floor = floor - 1;
 				}
 			} else {
 				tile = area.readmap(cx, cy, false, floor + 1);
-				if (tile != null && tile.bank == 9) {
+				if (tile != null && tile.bank == 9 && z >= 0) {
 					floor = floor + 1;
 				}
 			}
 		}
+		boolean bottomLess = area.isCaseBottomLess(cx, cy, floor);
 		if (tile == null) {
 			return false;
 		}
@@ -871,7 +871,7 @@ public abstract class Perso extends Element {
 				setLight(0xFFDD7D); // 241 221 125
 				coeffWhiteLight = -1;
 				break;
-			case 41 + 256 * 9:
+			case 96 + 256 * 7:
 				coeffWhiteLight = 0;
 				break;
 			case 256 + 22:
@@ -991,7 +991,7 @@ public abstract class Perso extends Element {
 				}
 				break;
 			default:
-				if (bottomLess && canFallInPit() && action == null ) {
+				if (bottomLess && canFallInPit() && action == null && z <=0 ) {
 					// Make hero fall if he reach the border of the hill
 					if (tileCollision.isVoid(onmap) || tileCollision.collide((int) x % 16, (int) y % 16, onmap, tile.reverse, Rotation.NOTHING, 0)) {
 						fall = true;
@@ -1364,7 +1364,7 @@ public abstract class Perso extends Element {
 		setMouvement(MouvementZildo.VIDE); // Jump is over, get back to regular movement
 
 		// Check if a lower floor exists (and current one doesn't anymore)
-		if (floor > 0) {
+		if (floor > 0 && vehicleUnder == null) {
 			Area map = EngineZildo.mapManagement.getCurrentMap();
 			int xx = (int) x / 16;
 			int yy = (int) y / 16;
@@ -1376,8 +1376,6 @@ public abstract class Perso extends Element {
 		}
 
 		boolean platformUnder = checkPlatformUnder();
-		vx = 0;
-		vy = 0;
 		if (nature != null) {
 			switch (nature) {
 			case WATER:
@@ -1387,6 +1385,9 @@ public abstract class Perso extends Element {
 				}
 				break;
 			case BOTTOMLESS:
+			case BOTTOMLESS_LAVA:
+			case BOTTOMJUMP:
+			case BOTTOMNOJUMP:
 				walkTile(false); // Make hero fall if his feet are not feeling the ground
 				if (!ghost) {
 					// Just the sound
@@ -1396,8 +1397,13 @@ public abstract class Perso extends Element {
 			case WATER_MUD:
 				inWater = true; // no break => we want explicitly that player lands on ground
 			default:
+
 				landOnGround();
 				walkTile(false);
+			}
+			if (platformUnder) {
+				vx = 0;
+				vy = 0;
 			}
 		} else {
 			landOnGround();

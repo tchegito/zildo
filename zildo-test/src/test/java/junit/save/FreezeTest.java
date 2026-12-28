@@ -175,7 +175,7 @@ public class FreezeTest extends EngineUT {
 		}
 		// Check that player has died in lava
 		Assert.assertTrue(scripting);
-		Assert.assertEquals(TileNature.BOTTOMLESS, zildo.getCurrentTileNature());	// Lava tile
+		Assert.assertEquals(TileNature.BOTTOMLESS_LAVA, zildo.getCurrentTileNature());	// Lava tile
 		verify(zildo, never()).die();	// 'Die' method hasn't been called
 		
 		waitEndOfScripting(new ScriptAction(null) {

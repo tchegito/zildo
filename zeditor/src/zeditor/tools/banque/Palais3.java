@@ -127,7 +127,9 @@ public class Palais3 extends Banque {
 				{288, 0}, {288, 16}, 
 				// Edge
 				{64, 144}, {80, 144}, {64, 176}, {80, 176}, {96, 176},
-				{64, 160}
+				{64, 160},
+				// Edge without collision
+				{160, 48}
 		};
 				
 		coordsInt = c;

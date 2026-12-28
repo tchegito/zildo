@@ -40,8 +40,10 @@ public class Tile implements Cloneable {
 	public Rotation rotation = Rotation.NOTHING;
 	
 	public enum TileNature {
-		/** Lava **/ 
+		/** any void **/
 		BOTTOMLESS,	
+		/** Lava **/ 
+		BOTTOMLESS_LAVA,	
 		/** Fall but there's a floor under, on another map (need chaining point, see cavef9 for example) **/ 
 		BOTTOMFLOOR,
 		/** Fall but hero can jump on the floor (in dragon's cave for example)**/

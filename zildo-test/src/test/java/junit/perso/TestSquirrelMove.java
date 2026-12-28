@@ -1,5 +1,7 @@
 package junit.perso;
 
+import java.util.List;
+
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -128,7 +130,6 @@ public class TestSquirrelMove extends EngineUT {
 		init("natureb9", 515, 78);
 		EngineZildo.backUpGame();
 		EngineZildo.mapManagement.setStartLocation("natureb9", new Point(515, 78), Angle.NORD, 1);
-		waitEndOfScripting();
 		simulateDirection(1, 0);
 		// Wait for hero to fall in abyss
 		while (squirrel.zoom == 255) {
@@ -143,5 +144,80 @@ public class TestSquirrelMove extends EngineUT {
 				.findFirst().orElse(null);
 		
 		Assert.assertNull("We shouldn't have this shadow here ! ", entity);
+	}
+	
+	@Test
+	public void jumpOnPedestal() {
+		init("natureb8", 168-20, 127);
+		simulateDirection(-1, 0);
+		renderFrames(10);
+		squirrel.jump();
+		for (int i=0;i<15;i++) {
+			renderFrames(1);
+		}
+		simulateDirection(0, 0);
+		for (int i=0;i<10;i++) {
+			renderFrames(1);
+		}
+		Assert.assertEquals(5, squirrel.z, 0);
+		Assert.assertEquals(127,  (int) squirrel.y);
+		// Jump again
+		squirrel.jump();
+		while (squirrel.getMouvement() == MouvementZildo.TOMBE) {
+			renderFrames(1);
+		}
+		Assert.assertEquals(5, squirrel.z, 0);
+	}
+	
+	@Test
+	public void jumpOnRopeBorder() {
+		init("natureb9", 504, 106);
+		simulateDirection(-1, 0);
+		while (squirrel.x >= 471.28674-2) {//,110.74693
+			renderFrames(1);
+		}
+		squirrel.jump();
+		for (int i=0;i<25+100;i++) {
+			renderFrames(1);
+			if (squirrel.z == 5.0) { // Cancel movement as soon as squirrel is on the rope
+				simulateDirection(null);
+			}
+		}
+		// Squirrel shoud have been projected at the opposite of the rope
+		Assert.assertEquals(0,  (int) squirrel.z);
+		Assert.assertEquals(MouvementZildo.VIDE, squirrel.getMouvement());
+		List<SpriteEntity> ropes = findEntitiesByDesc(ElementDescription.ROPE);
+		
+		for (SpriteEntity rope: ropes) {
+			Assert.assertTrue("Squirrel shouldn't be colliding with the rope !", Point.distance(rope.x, squirrel.y, squirrel.x, squirrel.y) > 3);
+		}
+	}
+	
+	@Test
+	public void jumpInVoid() {
+		init("natureb7", 233, 87);
+		simulateDirection(-1, 0);
+		renderFrames(10);
+		squirrel.jump();
+		renderFrames(20);
+		Assert.assertEquals(MouvementZildo.TOMBE, squirrel.getMouvement());
+		renderFrames(20);
+		Assert.assertEquals(true, EngineZildo.scriptManagement.isScripting());
+	}
+	
+	@Test
+	public void jumpInVoidUnderEdge() {
+		init("natureb7", 233, 87);
+		simulateDirection(-1, 0);
+		while (squirrel.x > 219) {
+			renderFrames(1);
+		}
+		squirrel.jump();
+		Assert.assertEquals(1, squirrel.floor);
+		while(squirrel.x > 183) {
+			renderFrames(1);
+		}
+		Assert.assertEquals(-1,  (int) squirrel.z);
+		Assert.assertEquals(0, squirrel.floor);
 	}
 }

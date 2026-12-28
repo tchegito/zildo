@@ -296,7 +296,7 @@ public class MapManagement {
 				}
 	
 				TileNature nature = currentMap.getCaseNature((int) tx, (int) ty);
-				if (nature == TileNature.BOTTOMFLOOR || nature == TileNature.BOTTOMLESS) {
+				if (nature == TileNature.BOTTOMFLOOR || nature == TileNature.BOTTOMLESS || nature == TileNature.BOTTOMLESS_LAVA) {
 					return false;
 				}
 				Tile tile = currentMap.readmap(cx, cy, false, quelElement.floor);
@@ -493,7 +493,7 @@ public class MapManagement {
 			int whichFloor = quelElement != null ? quelElement.getFloor() : -1;
 			TileNature nature = currentMap.getCaseNature(mx, my, whichFloor);
 			if (allowOverBottomLess &&
-					(nature == TileNature.BOTTOMFLOOR || nature == TileNature.BOTTOMLESS)) {
+					(nature == TileNature.BOTTOMFLOOR || nature == TileNature.BOTTOMLESS || nature == TileNature.BOTTOMLESS_LAVA)) {
 				continue;
 			}
 			Case mapCase = currentMap.get_mapcase(scaledX, scaledY, floor);

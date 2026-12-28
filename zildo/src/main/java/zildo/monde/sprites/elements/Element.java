@@ -665,10 +665,10 @@ public class Element extends SpriteEntity {
 			}
 			
 			switch (nature) {
-			case BOTTOMLESS:	// Means LAVA, actually
-				EngineZildo.soundManagement.broadcastSound(BankSound.LavaDrop, this);
+			case BOTTOMLESS_LAVA:
 				EngineZildo.spriteManagement.spawnSpriteGeneric(
 						SpriteAnimation.LAVA_DROP, (int) x, (int) y, floor,	0, null, null);
+				EngineZildo.soundManagement.broadcastSound(BankSound.LavaDrop, this);
 				break;
 			case WATER:
 			case WATER_MUD:
