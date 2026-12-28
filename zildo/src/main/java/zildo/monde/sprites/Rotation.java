@@ -117,4 +117,13 @@ public enum Rotation {
 		}
 		return res;
 	}
+	
+	public Rotation applyReverse(Reverse rev) {
+		switch (rev) {
+		default: case NOTHING: return this;
+		case VERTICAL: return this == NOTHING || this == UPSIDEDOWN ? this : succ().succ();
+		case HORIZONTAL: return this == CLOCKWISE || this == COUNTERCLOCKWISE ? this : succ().succ();
+		case ALL: return this.succ().succ();
+		}
+	}
 }

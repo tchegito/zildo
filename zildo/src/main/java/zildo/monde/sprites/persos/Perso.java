@@ -770,6 +770,7 @@ public abstract class Perso extends Element {
 		nature = area.getCaseNature((int) x, (int) y, floor);
 		int coeffWhiteLight = 15;
 
+		Rotation applied = tile.rotation.applyReverse(tile.reverse);
 		if (!flying && isZildo() && nature == TileNature.WATER) {
 			// Water
 			diveAndWound();
@@ -847,13 +848,13 @@ public abstract class Perso extends Element {
 			// Tile used on different rotated value: light coeff will follow
 			case 9 + 256 * 10: // lavacave
 			case 10 + 256 * 10:
-				coeffWhiteLight = tileLight.forRotatedTile(2, x, y, tile.rotation);
+				coeffWhiteLight = tileLight.forRotatedTile(2, x, y, applied);
 				break;
 			case 25 + 256 * 9: // nature palace
-				coeffWhiteLight = tileLight.forNaturePalaceRotatedDoorStep(x, y, tile.rotation);
+				coeffWhiteLight = tileLight.forNaturePalaceRotatedDoorStep(x, y, applied);
 				break;
 			case 28 + 256 * 9: // Nature palace
-				coeffWhiteLight = tileLight.forNaturePalaceRotatedTile(x, y, tile.rotation);
+				coeffWhiteLight = tileLight.forNaturePalaceRotatedTile(x, y, applied);
 				break;
 			case 256 * 9 + 176: // Slab in nature palace
 			case 256 * 9 + 189:
@@ -861,7 +862,7 @@ public abstract class Perso extends Element {
 				break;
 			case 13 + 256 * 10:
 			case 14 + 256 * 10:
-				coeffWhiteLight = tileLight.forRotatedTile(1, x, y, tile.rotation);
+				coeffWhiteLight = tileLight.forRotatedTile(1, x, y, applied);
 				break;
 			case 162 + 256 * 9:	// Light before alcova in Nature palace
 			case 163 + 256 * 9:
@@ -869,6 +870,9 @@ public abstract class Perso extends Element {
 			case 58 + 256 * 9: case 59 + 256 * 9:
 				setLight(0xFFDD7D); // 241 221 125
 				coeffWhiteLight = -1;
+				break;
+			case 41 + 256 * 9:
+				coeffWhiteLight = 0;
 				break;
 			case 256 + 22:
 			case 256 * 5 + 214:
